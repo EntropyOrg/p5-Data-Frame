@@ -95,18 +95,18 @@ classmethod from_jsonl ($file, :$col_names=undef) {
     my $df = Data::Frame->from_parquet("table.parquet");
 
 Create a L<Data::Frame> from an Apache Parquet file using the optional
-L<PDL::IO::Parquet> module.
+L<PDL::IO::Arrow> module (C<rparquet>).
 
 =cut
 
 classmethod from_parquet ($path) {
     croak 'from_parquet requires an existing file path'
       unless defined $path && -f "$path";
-    my $mod = 'PDL::IO::Parquet';
+    my $mod = 'PDL::IO::Arrow';
     eval "require $mod; 1"
       or croak "from_parquet requires optional module $mod: $@";
-    my $cols = PDL::IO::Parquet::rparquet("$path");
-    croak 'PDL::IO::Parquet::rparquet did not return a hashref'
+    my $cols = PDL::IO::Arrow::rparquet("$path");
+    croak 'PDL::IO::Arrow::rparquet did not return a hashref'
       unless is_plain_hashref($cols);
     my @ordered = map { $_ => $cols->{$_} } sort keys %$cols;
     return $class->new( columns => \@ordered );

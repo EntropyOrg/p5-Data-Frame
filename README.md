@@ -170,12 +170,12 @@ Returns the dimensions of the data frame object, in an array of
 shape()
 ```
 
-Similar to `dims` but returns a piddle.
+Similar to `dims` but returns an ndarray.
 
 ## at
 
 ```perl
-my $column_piddle = $df->at($column_indexer);
+my $column_ndarray = $df->at($column_indexer);
 my $cell_value = $df->at($row_indexer, $column_indexer);
 ```
 
@@ -425,7 +425,7 @@ changing a subset of the raw data frame. For example,
 
 ```
 $df->slice($row_indexer, $column_indexer) .= $another_df;
-$df->slice($row_indexer, $column_indexer) .= $piddle;
+$df->slice($row_indexer, $column_indexer) .= $ndarray;
 ```
 
 If a given argument is non-indexer, it would try guessing if the argument
@@ -529,7 +529,8 @@ Here are some examples,
             bar => sub {
                 my ($col, $df) = @_;
                 $col * 3;
-            } );
+            }
+        } );
     ```
 
 - Add a new column from existing data,
@@ -575,7 +576,7 @@ my $df_sorted3 = $df->sort( [qw(a b)], pdl([1, 0]) );
 
 ## sorti
 
-Similar as this class's `sort()` method but returns a piddle for row indices.
+Similar as this class's `sort()` method but returns a ndarray for row indices.
 
 ## uniq
 
@@ -602,12 +603,12 @@ Compute a unique numeric id for each unique row in a data frame.
 assign( (DataFrame|Piddle) $x )
 ```
 
-Assign another data frame or a piddle to this data frame for in-place change.
+Assign another data frame or a ndarray to this data frame for in-place change.
 
 `$x` can be,
 
 - A data frame object having the same dimensions and column names as `$self`.
-- A piddle having the same number of elements as `$self`.
+- An ndarray having the same number of elements as `$self`.
 
 This method is internally used by the `.=` operation, below are same,
 

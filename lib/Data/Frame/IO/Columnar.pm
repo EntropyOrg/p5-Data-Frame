@@ -102,7 +102,9 @@ L<PDL::IO::Parquet> module.
 classmethod from_parquet ($path) {
     croak 'from_parquet requires an existing file path'
       unless defined $path && -f "$path";
-    require PDL::IO::Parquet;
+    my $mod = 'PDL::IO::Parquet';
+    eval "require $mod; 1"
+      or croak "from_parquet requires optional module $mod: $@";
     my $cols = PDL::IO::Parquet::rparquet("$path");
     croak 'PDL::IO::Parquet::rparquet did not return a hashref'
       unless is_plain_hashref($cols);
@@ -126,8 +128,10 @@ L<PDL::IO::DuckDB> module.
 classmethod from_duckdb ($sql, :$db=':memory:', :$params=[]) {
     croak 'from_duckdb requires a SQL query string'
       unless defined $sql && length $sql;
-    require PDL::IO::DuckDB;
-    my $conn = PDL::IO::DuckDB->new( db => $db );
+    my $mod = 'PDL::IO::DuckDB';
+    eval "require $mod; 1"
+      or croak "from_duckdb requires optional module $mod: $@";
+    my $conn = $mod->new( db => $db );
     my $cols = $conn->query( $sql, @$params );
     croak 'PDL::IO::DuckDB->query did not return a hashref'
       unless is_plain_hashref($cols);

@@ -134,6 +134,7 @@ has _row_names => ( is => 'rw', predicate => 1 );
 with qw(
   Data::Frame::Role::Rlike
   Data::Frame::IO::CSV
+  Data::Frame::IO::Columnar
   Data::Frame::Partial::Eval
   Data::Frame::Partial::Sugar
 );
